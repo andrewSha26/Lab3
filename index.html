@@ -1,0 +1,73 @@
+<body>
+    <script>
+let login = prompt("Введите логин", "");
+
+if(login == "Админ")
+{
+    let password = prompt("Введите пароль", "");
+
+if(password == "Пароль")
+{
+    alert("Добро пожаловать!");
+    let i = 0;
+    let names = [10];
+    let surnames = [10];
+    let input;
+    while(i<10)
+    {
+       input =  prompt(`Введите имя и фамилию ${i+1}-го учащегося через пробел`)
+       let words = input.split(" ");
+    names[i] = words[0];
+    surnames[i] = words[1];
+    i = i+1;
+    }
+    if(i == 10)
+    {
+        document.write(`
+                        <h2>Список учащихся</h2>
+                        <table border="1" cellpadding="5" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Фамилия</th>
+                                    <th>Имя</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `);
+                    
+                    for (let j = 0; j < 10; j++) {
+                        document.write(`
+                            <tr>
+                                <td>${j + 1}</td>
+                                <td>${names[j]}</td>
+                                <td>${surnames[j]}</td>
+                            </tr>
+                        `);
+                    }
+                    
+                    document.write(`
+                            </tbody>
+                        </table>
+                    `);
+    }
+}
+else if(password === null)
+{
+    alert("Вход отменён");
+}
+else
+{
+    alert("Пароль не верный");
+}
+}
+else if(login === null)
+{
+    alert("Вход отменён");
+}
+else
+{
+    alert("Я вас не знаю");
+}
+    </script>
+</body>                     
